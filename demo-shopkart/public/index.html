@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopKart India — Your Premium Online Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ============ AUTH LANDING SCREEN ============ -->
+    <div class="auth-screen" id="auth-screen">
+        <div class="auth-bg-shapes">
+            <div class="auth-shape s1"></div>
+            <div class="auth-shape s2"></div>
+            <div class="auth-shape s3"></div>
+        </div>
+        <div class="auth-container">
+            <div class="auth-left">
+                <div class="auth-brand">
+                    <div class="auth-logo-icon">🛒</div>
+                    <div>
+                        <span class="auth-logo-text">ShopKart</span><span class="auth-logo-sub">.in</span>
+                    </div>
+                </div>
+                <h1 class="auth-headline">India's Most <span class="auth-gradient">Trusted</span> Online Store</h1>
+                <p class="auth-sub">Shop millions of products with secure checkout powered by <strong>DataVault</strong> — your personal data stays encrypted and under your control.</p>
+                <div class="auth-features">
+                    <div class="auth-feature"><div class="auth-feat-icon">🔐</div><div><strong>DataVault Secure Login</strong><p>No passwords stored — authenticate directly through your encrypted vault</p></div></div>
+                    <div class="auth-feature"><div class="auth-feat-icon">⚡</div><div><strong>One-Click Checkout</strong><p>Auto-fill address, phone & payment from your vault instantly</p></div></div>
+                    <div class="auth-feature"><div class="auth-feat-icon">🛡️</div><div><strong>You Own Your Data</strong><p>Grant, revoke, or limit access — ShopKart never stores your personal info</p></div></div>
+                </div>
+            </div>
+            <div class="auth-right">
+                <!-- Sign In Tab -->
+                <div class="auth-card" id="auth-card-signin">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" onclick="showAuthTab('signin')">Sign In</button>
+                        <button class="auth-tab" onclick="showAuthTab('register')">Register</button>
+                    </div>
+                    <div class="auth-card-body">
+                        <div class="auth-vault-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            Sign in with DataVault
+                        </div>
+                        <p class="auth-card-desc">Enter your DataVault credentials to securely access ShopKart</p>
+                        <form onsubmit="handleAuthLogin(event)">
+                            <div class="auth-field">
+                                <label>Username</label>
+                                <input type="text" id="auth-username" placeholder="Your DataVault username" required>
+                            </div>
+                            <div class="auth-field">
+                                <label>Password</label>
+                                <input type="password" id="auth-password" placeholder="Your DataVault password" required>
+                            </div>
+                            <button type="submit" class="auth-btn-primary" id="auth-btn-login">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                Sign in via DataVault
+                            </button>
+                        </form>
+                        <div class="auth-divider"><span>or</span></div>
+                        <button class="auth-btn-guest" onclick="enterAsGuest()">
+                            Continue as Guest →
+                        </button>
+                        <p class="auth-footer-note">🔒 Your credentials go directly to DataVault API (localhost:3000). ShopKart never sees your password.</p>
+                    </div>
+                </div>
+
+                <!-- Register Tab -->
+                <div class="auth-card hidden" id="auth-card-register">
+                    <div class="auth-tabs">
+                        <button class="auth-tab" onclick="showAuthTab('signin')">Sign In</button>
+                        <button class="auth-tab active" onclick="showAuthTab('register')">Register</button>
+                    </div>
+                    <div class="auth-card-body">
+                        <div class="auth-vault-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                            Create DataVault Account
+                        </div>
+                        <p class="auth-card-desc">Register on DataVault first, then sign in to ShopKart</p>
+                        <form onsubmit="handleAuthRegister(event)">
+                            <div class="auth-field">
+                                <label>Choose Username</label>
+                                <input type="text" id="reg-username" placeholder="Pick a username" required>
+                            </div>
+                            <div class="auth-field">
+                                <label>Email</label>
+                                <input type="email" id="reg-email" placeholder="your@email.com" required>
+                            </div>
+                            <div class="auth-field">
+                                <label>Create Password</label>
+                                <input type="password" id="reg-password" placeholder="Min 6 characters" required minlength="6">
+                            </div>
+                            <button type="submit" class="auth-btn-primary" id="auth-btn-register">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                                Register on DataVault
+                            </button>
+                        </form>
+                        <p class="auth-footer-note">📝 This creates an account on your local DataVault (localhost:3000). After registering, you can add personal data to your vault.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ MAIN STORE (hidden until auth) ============ -->
+    <div class="store-wrapper hidden" id="store-wrapper">
+
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <span>🚀 Free delivery on orders above ₹499 | New user? Get 20% off with code <strong>SHOPKART20</strong></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                    <div class="logo-icon">🛒</div>
+                    <div><span class="logo-text">ShopKart</span><span class="logo-sub">.in</span></div>
+                </div>
+                <div class="delivery-pin" id="delivery-pin-section" title="Select your delivery address">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <div>
+                        <span class="pin-label">Deliver to</span>
+                        <span class="pin-location" id="delivery-location">Select address</span>
+                    </div>
+                </div>
+            </div>
+            <div class="search-bar">
+                <select class="search-category"><option>All Categories</option><option>Electronics</option><option>Fashion</option><option>Home & Kitchen</option><option>Books</option></select>
+                <input type="text" placeholder="Search for products, brands and more..." class="search-input">
+                <button class="search-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+            </div>
+            <div class="nav-right">
+                <div class="nav-item" id="vault-connect-btn" onclick="showVaultModal()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <div><span class="nav-label">DataVault</span><span class="nav-value" id="vault-status-text">Connect</span></div>
+                </div>
+                <div class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <div><span class="nav-label" id="nav-greeting">Hello, User</span><span class="nav-value">Account</span></div>
+                </div>
+                <div class="nav-item cart-item" onclick="toggleCartPanel()">
+                    <div class="cart-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                    <span class="nav-value">Cart</span>
+                </div>
+            </div>
+        </div>
+        <div class="sub-nav">
+            <div class="sub-nav-container">
+                <a href="#" class="sub-nav-link">⚡ Today's Deals</a><a href="#" class="sub-nav-link">📱 Mobiles</a><a href="#" class="sub-nav-link">👗 Fashion</a><a href="#" class="sub-nav-link">💻 Electronics</a><a href="#" class="sub-nav-link">🏠 Home & Kitchen</a><a href="#" class="sub-nav-link">📚 Books</a><a href="#" class="sub-nav-link">🎮 Gaming</a><a href="#" class="sub-nav-link">💊 Health</a><a href="#" class="sub-nav-link">🎁 Gift Cards</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Slide Panel -->
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-panel-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="modal-close" onclick="toggleCartPanel()">&times;</button>
+        </div>
+        <div class="cart-items-list" id="cart-items-list"></div>
+        <div class="cart-panel-footer">
+            <div class="cart-panel-total-row"><span>Total</span><span id="cart-panel-total">₹0</span></div>
+            <button class="btn-primary-full" onclick="toggleCartPanel();scrollToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div class="cart-overlay hidden" id="cart-overlay" onclick="toggleCartPanel()"></div>
+
+    <!-- Hero -->
+    <section class="hero-carousel">
+        <div class="hero-slide" style="background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);">
+            <div class="hero-content">
+                <div class="hero-badge">MEGA SALE</div>
+                <h1>Summer Electronics Festival</h1>
+                <p>Up to 70% off on Smartphones, Laptops & Accessories</p>
+                <button class="hero-cta" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
+            </div>
+            <div class="hero-image">📱💻🎧</div>
+        </div>
+    </section>
+
+    <!-- Vault Banner -->
+    <section class="vault-banner" id="vault-banner">
+        <div class="vault-banner-content">
+            <div class="vault-banner-icon">🔐</div>
+            <div class="vault-banner-text">
+                <h3>Quick Checkout with DataVault</h3>
+                <p>Connect your DataVault to auto-fill shipping address, contact details & more. Your data stays encrypted and under your control.</p>
+            </div>
+            <button class="vault-banner-btn" onclick="showVaultModal()">🔗 Connect DataVault</button>
+        </div>
+    </section>
+
+    <!-- Connected Banner (hidden until vault connected) -->
+    <section class="connected-banner hidden" id="connected-banner">
+        <div class="conn-content">
+            <div class="conn-icon">✅</div>
+            <h3>Welcome, <span class="conn-name">User</span>!</h3>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section">
+        <div class="category-grid">
+            <div class="category-card"><h3>Smartphones</h3><p>Starting ₹7,999</p><div class="category-emoji">📱</div></div>
+            <div class="category-card"><h3>Laptops</h3><p>Starting ₹29,999</p><div class="category-emoji">💻</div></div>
+            <div class="category-card"><h3>Fashion</h3><p>50-80% Off</p><div class="category-emoji">👗</div></div>
+            <div class="category-card"><h3>Home & Kitchen</h3><p>Up to 60% Off</p><div class="category-emoji">🏠</div></div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products-section" id="products-section">
+        <div class="section-header"><h2>Today's Top Deals</h2><a href="#" class="see-all">See all deals →</a></div>
+        <div class="products-grid" id="products-grid"></div>
+    </section>
+
+    <!-- Checkout -->
+    <section class="checkout-section" id="checkout-section">
+        <div class="section-header"><h2>🛒 Checkout</h2></div>
+        <div class="checkout-container">
+            <div class="checkout-card" id="checkout-card">
+                <div class="checkout-empty">
+                    <div class="checkout-empty-icon">🔐</div>
+                    <h3>Connect DataVault to Auto-fill</h3>
+                    <p>Your encrypted vault data will fill shipping & contact info automatically</p>
+                    <button class="btn-vault-connect" onclick="showVaultModal()">Connect & Import Data</button>
+                </div>
+            </div>
+            <div class="checkout-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-items" id="summary-items">
+                    <div class="summary-row"><span>Items (0)</span><span>₹0</span></div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-row total"><span>Order Total</span><span>₹0</span></div>
+                </div>
+                <button class="btn-place-order" id="btn-place-order" onclick="placeOrder()" disabled>⚡ Place Order</button>
+                <p class="order-note">🔒 Payment is simulated for demo</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DataVault Modal -->
+    <div class="modal-overlay hidden" id="vault-modal" onclick="closeVaultModal(event)">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-title-row"><div class="modal-icon">🔐</div><h2>Connect to DataVault</h2></div>
+                <button class="modal-close" onclick="closeVaultModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Step 1 -->
+                <div class="vault-step" id="step-login">
+                    <div class="step-indicator"><div class="step active">1</div><div class="step-line"></div><div class="step">2</div><div class="step-line"></div><div class="step">3</div><div class="step-line"></div><div class="step">4</div></div>
+                    <h3>Sign in to your DataVault</h3>
+                    <p class="step-desc">Enter your DataVault credentials to authorize ShopKart</p>
+                    <form onsubmit="handleVaultLogin(event)">
+                        <div class="form-field"><label>Username or Email</label><input type="text" id="vault-username" placeholder="Your DataVault username" required></div>
+                        <div class="form-field"><label>Password</label><input type="password" id="vault-password" placeholder="Your DataVault password" required></div>
+                        <button type="submit" class="btn-primary-full" id="btn-vault-login">Sign in to DataVault</button>
+                    </form>
+                    <div class="step-footer">🔒 Credentials go directly to DataVault API (localhost:3000)</div>
+                </div>
+                <!-- Step 2 -->
+                <div class="vault-step hidden" id="step-permission">
+                    <div class="step-indicator"><div class="step done">✓</div><div class="step-line done"></div><div class="step active">2</div><div class="step-line"></div><div class="step">3</div><div class="step-line"></div><div class="step">4</div></div>
+                    <h3>ShopKart wants access to your data</h3>
+                    <div class="permission-request-card">
+                        <div class="perm-app-header"><div class="perm-app-icon">🛒</div><div><strong>ShopKart India</strong><span>wants to access:</span></div></div>
+                        <div class="perm-categories" id="perm-categories">
+                            <div class="perm-loading">Loading your vault categories...</div>
+                        </div>
+                        <div class="perm-duration"><label>Duration</label><select id="perm-duration"><option value="1">1 hour</option><option value="24" selected>24 hours</option><option value="168">7 days</option></select></div>
+                    </div>
+                    <button class="btn-primary-full" onclick="requestPermission()">Send Access Request</button>
+                    <div class="step-footer warning">🛡️ You control your data. Approve or reject in DataVault.</div>
+                </div>
+                <!-- Step 3 -->
+                <div class="vault-step hidden" id="step-waiting">
+                    <div class="step-indicator"><div class="step done">✓</div><div class="step-line done"></div><div class="step done">✓</div><div class="step-line done"></div><div class="step active">3</div><div class="step-line"></div><div class="step">4</div></div>
+                    <div class="waiting-state">
+                        <div class="spinner"></div>
+                        <h3>Waiting for your approval...</h3>
+                        <p>Go to <a href="http://localhost:3000" target="_blank" class="vault-link">DataVault (localhost:3000)</a> → <strong>Permissions</strong> → <strong>Approve</strong> ShopKart</p>
+                        <div class="waiting-steps">
+                            <div class="waiting-step"><span class="ws-num">1</span><span>Open DataVault → Permissions tab</span></div>
+                            <div class="waiting-step"><span class="ws-num">2</span><span>Find "ShopKart India" request</span></div>
+                            <div class="waiting-step"><span class="ws-num">3</span><span>Click <strong>"Approve"</strong></span></div>
+                        </div>
+                        <button class="btn-secondary" onclick="checkPermissionStatus()">Check Now</button>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="vault-step hidden" id="step-done">
+                    <div class="step-indicator"><div class="step done">✓</div><div class="step-line done"></div><div class="step done">✓</div><div class="step-line done"></div><div class="step done">✓</div><div class="step-line done"></div><div class="step done">✓</div></div>
+                    <div class="done-state">
+                        <div class="done-icon">✅</div>
+                        <h3>DataVault Connected!</h3>
+                        <p>Your data has been securely imported into ShopKart.</p>
+                        <div class="done-data-preview" id="done-data-preview"></div>
+                        <button class="btn-primary-full" onclick="closeVaultModal()">Continue Shopping</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Modal (product detail, order confirm) -->
+    <div class="modal-overlay hidden" id="generic-modal" onclick="closeModal(event)">
+        <div class="modal-dialog modal-lg"><div class="modal-header"><div></div><button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-body" id="generic-modal-body"></div></div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-col"><h4>Get to Know Us</h4><a href="#">About ShopKart</a><a href="#">Careers</a><a href="#">Press</a></div>
+            <div class="footer-col"><h4>Connect with Us</h4><a href="#">Facebook</a><a href="#">Twitter</a><a href="#">Instagram</a></div>
+            <div class="footer-col"><h4>Make Money</h4><a href="#">Sell on ShopKart</a><a href="#">Affiliate</a><a href="#">Advertise</a></div>
+            <div class="footer-col"><h4>Help</h4><a href="#">Your Account</a><a href="#">Returns</a><a href="#">DataVault</a></div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-logo">🛒 ShopKart.in</div>
+            <p>Demo e-commerce site — DataVault Integration Showcase</p>
+            <p class="footer-note">⚠️ This is a demo. No real transactions. Data fetched from your local DataVault.</p>
+        </div>
+    </footer>
+    </div><!-- end store-wrapper -->
+    <script src="app.js"></script>
+</body>
+</html>

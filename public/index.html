@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Personal Data Ownership Platform - Secure encrypted vault with blockchain-backed permission management. Take full control of your personal data.">
+  <title>DataVault — Personal Data Ownership Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+  <div id="app">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-content">
+        <div class="vault-icon-animated">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="12" width="72" height="56" rx="8" stroke="url(#grad1)" stroke-width="3" />
+            <circle cx="40" cy="40" r="14" stroke="url(#grad1)" stroke-width="2.5" class="lock-circle" />
+            <rect x="34" y="38" width="12" height="14" rx="2" fill="url(#grad1)" class="lock-body" />
+            <path d="M36 38V32C36 29.79 37.79 28 40 28C42.21 28 44 29.79 44 32V38" stroke="url(#grad1)"
+              stroke-width="2.5" stroke-linecap="round" class="lock-shackle" />
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="80" y2="80">
+                <stop stop-color="#6C63FF" />
+                <stop offset="1" stop-color="#00D9FF" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h2 class="loading-title">DataVault</h2>
+        <p class="loading-subtitle">Initializing secure environment...</p>
+        <div class="loading-bar">
+          <div class="loading-progress"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="screen auth-screen hidden">
+      <div class="auth-bg-effects">
+        <div class="auth-orb auth-orb-1"></div>
+        <div class="auth-orb auth-orb-2"></div>
+        <div class="auth-orb auth-orb-3"></div>
+        <div class="grid-bg"></div>
+      </div>
+      <div class="auth-container">
+        <div class="auth-brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="8" width="40" height="32" rx="6" stroke="url(#grad2)" stroke-width="2.5" />
+              <circle cx="24" cy="24" r="8" stroke="url(#grad2)" stroke-width="2" />
+              <rect x="20" y="23" width="8" height="9" rx="1.5" fill="url(#grad2)" />
+              <path d="M22 23V19C22 17.9 22.9 17 24 17C25.1 17 26 17.9 26 19V23" stroke="url(#grad2)" stroke-width="2"
+                stroke-linecap="round" />
+              <defs>
+                <linearGradient id="grad2" x1="0" y1="0" x2="48" y2="48">
+                  <stop stop-color="#6C63FF" />
+                  <stop offset="1" stop-color="#00D9FF" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1>DataVault</h1>
+          <p class="brand-tagline">Your data. Your rules. Your vault.</p>
+        </div>
+
+        <div class="auth-card glass-card">
+          <div class="auth-tabs">
+            <button id="login-tab" class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+            <button id="register-tab" class="auth-tab" onclick="switchAuthTab('register')">Create Account</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="login-username">Username or Email</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M10 10a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0H3z" />
+                </svg>
+                <input type="text" id="login-username" placeholder="Enter your username" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                    clip-rule="evenodd" />
+                </svg>
+                <input type="password" id="login-password" placeholder="Enter your password" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+              <span>Sign In</span>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="btn-icon">
+                <path fill-rule="evenodd"
+                  d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                  clip-rule="evenodd" />
+              </svg>
+            </button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="reg-username">Username</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M10 10a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0H3z" />
+                </svg>
+                <input type="text" id="reg-username" placeholder="Choose a username" required minlength="3">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                </svg>
+                <input type="email" id="reg-email" placeholder="Enter your email" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                    clip-rule="evenodd" />
+                </svg>
+                <input type="password" id="reg-password" placeholder="Min 8 characters" required minlength="8">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="register-btn">
+              <span>Create Account</span>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="btn-icon">
+                <path fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z"
+                  clip-rule="evenodd" />
+              </svg>
+            </button>
+          </form>
+
+          <div id="auth-error" class="auth-error hidden"></div>
+        </div>
+
+        <div class="auth-features">
+          <div class="feature-pill"><svg viewBox="0 0 16 16" fill="currentColor">
+              <path
+                d="M8 0a8 8 0 100 16A8 8 0 008 0zm3.5 7.5l-4 4a.5.5 0 01-.7 0l-2-2a.5.5 0 01.7-.7L7 10.3l3.6-3.6a.5.5 0 01.7.7z" />
+            </svg>AES-256 Encryption</div>
+          <div class="feature-pill"><svg viewBox="0 0 16 16" fill="currentColor">
+              <path
+                d="M8 0a8 8 0 100 16A8 8 0 008 0zm3.5 7.5l-4 4a.5.5 0 01-.7 0l-2-2a.5.5 0 01.7-.7L7 10.3l3.6-3.6a.5.5 0 01.7.7z" />
+            </svg>Blockchain Verified</div>
+          <div class="feature-pill"><svg viewBox="0 0 16 16" fill="currentColor">
+              <path
+                d="M8 0a8 8 0 100 16A8 8 0 008 0zm3.5 7.5l-4 4a.5.5 0 01-.7 0l-2-2a.5.5 0 01.7-.7L7 10.3l3.6-3.6a.5.5 0 01.7.7z" />
+            </svg>Zero-Trust Access</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="main-screen" class="screen main-screen hidden">
+      <!-- Sidebar -->
+      <nav id="sidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon-sm">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="2" y="5" width="28" height="22" rx="4" stroke="url(#grad3)" stroke-width="2" />
+              <circle cx="16" cy="16" r="5" stroke="url(#grad3)" stroke-width="1.5" />
+              <rect x="13.5" y="15.5" width="5" height="6" rx="1" fill="url(#grad3)" />
+              <path d="M14.5 15.5V13a1.5 1.5 0 013 0v2.5" stroke="url(#grad3)" stroke-width="1.5"
+                stroke-linecap="round" />
+              <defs>
+                <linearGradient id="grad3" x1="0" y1="0" x2="32" y2="32">
+                  <stop stop-color="#6C63FF" />
+                  <stop offset="1" stop-color="#00D9FF" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="brand-name">DataVault</span>
+        </div>
+
+        <div class="sidebar-nav">
+          <button class="nav-item active" data-section="dashboard" onclick="navigateTo('dashboard')">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path
+                d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm0 6a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zm10 0a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-section="vault" onclick="navigateTo('vault')">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                clip-rule="evenodd" />
+            </svg>
+            <span>Vault</span>
+          </button>
+          <button class="nav-item" data-section="permissions" onclick="navigateTo('permissions')">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5C17.944 5.5 18 6 18 6.5V10c0 4.3-3.3 8.2-8 9-4.7-.8-8-4.7-8-9V6.5c0-.5.056-1 .166-1.501z"
+                clip-rule="evenodd" />
+            </svg>
+            <span>Permissions</span>
+          </button>
+          <button class="nav-item" data-section="audit" onclick="navigateTo('audit')">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"
+                clip-rule="evenodd" />
+            </svg>
+            <span>Audit Logs</span>
+          </button>
+          <button class="nav-item" data-section="blockchain" onclick="navigateTo('blockchain')">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path
+                d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zm4.071 1.929a1 1 0 00-1.414 0l-.707.707a1 1 0 001.414 1.414l.707-.707a1 1 0 000-1.414zM16 11a1 1 0 100-2h-1a1 1 0 100 2h1zM5 11a1 1 0 100-2H4a1 1 0 100 2h1zm1.343-4.657a1 1 0 011.414 0l.707.707a1 1 0 11-1.414 1.414l-.707-.707a1 1 0 010-1.414zM10 18a8 8 0 100-16 8 8 0 000 16z" />
+            </svg>
+            <span>Blockchain</span>
+          </button>
+          <button class="nav-item" data-section="security" onclick="navigateTo('security')">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5C17.944 5.5 18 6 18 6.5V10c0 4.3-3.3 8.2-8 9-4.7-.8-8-4.7-8-9V6.5c0-.5.056-1 .166-1.501zM10 15a1 1 0 100-2 1 1 0 000 2zm1-4a1 1 0 10-2 0v-2a1 1 0 102 0v2z" clip-rule="evenodd"/>
+            </svg>
+            <span>Security Center</span>
+          </button>
+          <button class="nav-item" data-section="apps" onclick="navigateTo('apps')">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5V5h10v7H8.771z"
+                clip-rule="evenodd" />
+            </svg>
+            <span>Applications</span>
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="user-info">
+            <div class="user-avatar" id="user-avatar">U</div>
+            <div class="user-details">
+              <span class="user-name" id="user-display-name">User</span>
+              <span class="user-contract" id="user-contract-id">SC-XXXXXXXX</span>
+            </div>
+          </div>
+          <button class="btn-logout" onclick="handleLogout()" title="Sign Out">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z"
+                clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+          <div class="top-bar-left">
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1z"
+                  clip-rule="evenodd" />
+              </svg>
+            </button>
+            <h2 class="page-title" id="page-title">Dashboard</h2>
+          </div>
+          <div class="top-bar-right" style="display: flex; align-items: center; gap: 1rem;">
+            <div class="notification-bell" onclick="toggleNotificationPanel()">
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/>
+              </svg>
+              <span class="notif-badge hidden" id="notif-badge">0</span>
+            </div>
+            <div class="chain-status" id="chain-status">
+              <span class="status-dot"></span>
+              <span>Chain Valid</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Notification Panel -->
+        <div id="notification-panel" class="notification-panel hidden">
+          <div class="notif-header">
+            <h4>Notifications</h4>
+            <button onclick="clearNotifications()">Clear All</button>
+          </div>
+          <div id="notif-list" class="notif-list">
+            <p class="empty-state">No notifications</p>
+          </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="content-area" id="content-area">
+          <!-- Dashboard Section -->
+          <section id="section-dashboard" class="section">
+            <div class="dashboard-stats" id="dashboard-stats">
+              <div class="stat-card glass-card">
+                <div class="stat-icon stat-icon-vault">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="6" width="18" height="14" rx="3" />
+                    <circle cx="12" cy="13" r="3" />
+                    <path d="M12 10v-2a2 2 0 014 0v2" />
+                  </svg>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-vault-count">0</span>
+                  <span class="stat-label">Vault Items</span>
+                </div>
+              </div>
+              <div class="stat-card glass-card">
+                <div class="stat-icon stat-icon-permissions">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" />
+                  </svg>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-active-permissions">0</span>
+                  <span class="stat-label">Active Permissions</span>
+                </div>
+              </div>
+              <div class="stat-card glass-card">
+                <div class="stat-icon stat-icon-blockchain">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="4" width="8" height="8" rx="1" />
+                    <rect x="15" y="4" width="8" height="8" rx="1" />
+                    <rect x="8" y="12" width="8" height="8" rx="1" />
+                    <path d="M9 8h6M12 12V8" />
+                  </svg>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-blocks">0</span>
+                  <span class="stat-label">Blockchain Blocks</span>
+                </div>
+              </div>
+              <div class="stat-card glass-card">
+                <div class="stat-icon stat-icon-audit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" />
+                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+                  </svg>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-audit-count">0</span>
+                  <span class="stat-label">Audit Events</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="glass-card dashboard-card">
+                <h3 class="card-title">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                    <path fill-rule="evenodd"
+                      d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  Recent Activity
+                </h3>
+                <div id="recent-activity" class="activity-list">
+                  <p class="empty-state">No recent activity</p>
+                </div>
+              </div>
+
+              <div class="glass-card dashboard-card">
+                <h3 class="card-title">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
+                    <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
+                  </svg>
+                  Vault Categories
+                </h3>
+                <div id="vault-categories-chart" class="categories-chart">
+                  <p class="empty-state">Add items to your vault to see categories</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="analytics-charts-grid" style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+              <div class="glass-card chart-card">
+                <h4 class="card-title" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                  <svg viewBox="0 0 20 20" fill="currentColor" style="width: 18px; height: 18px; color: var(--accent);">
+                    <path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd"/>
+                  </svg>
+                  Data Access Timeline
+                </h4>
+                <div style="position: relative; height: 220px; width: 100%;">
+                  <canvas id="access-timeline-chart"></canvas>
+                </div>
+              </div>
+              <div class="glass-card chart-card">
+                <h4 class="card-title" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                  <svg viewBox="0 0 20 20" fill="currentColor" style="width: 18px; height: 18px; color: var(--accent);">
+                    <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
+                    <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
+                  </svg>
+                  Permissions Status Distribution
+                </h4>
+                <div style="position: relative; height: 220px; width: 100%;">
+                  <canvas id="permissions-pie-chart"></canvas>
+                </div>
+              </div>
+              <div class="glass-card chart-card" style="grid-column: span 1; min-height: 250px;">
+                <h4 class="card-title" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                  <svg viewBox="0 0 20 20" fill="currentColor" style="width: 18px; height: 18px; color: var(--accent);">
+                    <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+                  </svg>
+                  Vault Items by Category
+                </h4>
+                <div style="position: relative; height: 220px; width: 100%;">
+                  <canvas id="category-bar-chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Vault Section -->
+          <section id="section-vault" class="section hidden">
+            <div class="section-header">
+              <div>
+                <h3>Encrypted Data Vault</h3>
+                <p class="section-subtitle">Your data is encrypted with AES-256-GCM and only you hold the keys</p>
+              </div>
+              <div style="display: flex; gap: 0.75rem;">
+                <button class="btn btn-outline" onclick="exportVaultToPDF()" style="display: flex; align-items: center; gap: 0.5rem; border-color: rgba(108, 99, 255, 0.4);">
+                  <svg viewBox="0 0 20 20" fill="currentColor" style="width: 18px; height: 18px;">
+                    <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                  Export PDF
+                </button>
+                <button class="btn btn-primary" onclick="showAddVaultModal()">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd"
+                      d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  Add Item
+                </button>
+              </div>
+            </div>
+
+            <div class="vault-filters">
+              <button class="filter-chip active" data-category="all" onclick="filterVault('all')">All</button>
+              <button class="filter-chip" data-category="personal" onclick="filterVault('personal')">Personal</button>
+              <button class="filter-chip" data-category="financial"
+                onclick="filterVault('financial')">Financial</button>
+              <button class="filter-chip" data-category="medical" onclick="filterVault('medical')">Medical</button>
+              <button class="filter-chip" data-category="credentials"
+                onclick="filterVault('credentials')">Credentials</button>
+              <button class="filter-chip" data-category="documents"
+                onclick="filterVault('documents')">Documents</button>
+              <button class="filter-chip" data-category="contacts" onclick="filterVault('contacts')">Contacts</button>
+              <button class="filter-chip" data-category="other" onclick="filterVault('other')">Other</button>
+            </div>
+
+            <div id="vault-items" class="vault-grid">
+              <p class="empty-state">Your vault is empty. Add your first encrypted item.</p>
+            </div>
+          </section>
+
+          <!-- Permissions Section -->
+          <section id="section-permissions" class="section hidden">
+            <div class="section-header">
+              <div>
+                <h3>Permission Management</h3>
+                <p class="section-subtitle">Control which applications can access your data</p>
+              </div>
+              <button class="btn btn-primary" onclick="showRequestPermissionModal()">
+                <svg viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                    clip-rule="evenodd" />
+                </svg>
+                New Request
+              </button>
+            </div>
+
+            <div class="permissions-tabs">
+              <button class="perm-tab active" onclick="filterPermissions('all')">All</button>
+              <button class="perm-tab" onclick="filterPermissions('pending')">Pending</button>
+              <button class="perm-tab" onclick="filterPermissions('approved')">Active</button>
+              <button class="perm-tab" onclick="filterPermissions('revoked')">Revoked</button>
+            </div>
+
+            <div id="permissions-list" class="permissions-grid">
+              <p class="empty-state">No permission requests yet</p>
+            </div>
+          </section>
+
+          <!-- Audit Section -->
+          <section id="section-audit" class="section hidden">
+            <div class="section-header">
+              <div>
+                <h3>Audit Trail</h3>
+                <p class="section-subtitle">Complete transparency log of all data access and activities</p>
+              </div>
+              <div class="audit-filter-group">
+                <select id="audit-action-filter" onchange="loadAuditLogs()">
+                  <option value="">All Actions</option>
+                  <option value="USER_LOGIN">Login</option>
+                  <option value="VAULT_STORE">Vault Store</option>
+                  <option value="VAULT_ACCESS">Vault Access</option>
+                  <option value="VAULT_UPDATE">Vault Update</option>
+                  <option value="VAULT_DELETE">Vault Delete</option>
+                  <option value="PERMISSION_REQUEST">Permission Request</option>
+                  <option value="PERMISSION_APPROVE">Permission Approve</option>
+                  <option value="PERMISSION_REJECT">Permission Reject</option>
+                  <option value="PERMISSION_REVOKE">Permission Revoke</option>
+                  <option value="DATA_ACCESS">Data Access</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="audit-logs" class="audit-timeline">
+              <p class="empty-state">No audit logs available</p>
+            </div>
+          </section>
+
+          <!-- Blockchain Section -->
+          <section id="section-blockchain" class="section hidden">
+            <div class="section-header">
+              <div>
+                <h3>Blockchain Explorer</h3>
+                <p class="section-subtitle">Ethereum blockchain powered by Ganache, Solidity, ethers.js & MetaMask</p>
+              </div>
+              <div class="section-header-actions">
+                <button class="btn btn-metamask" id="metamask-connect-btn" onclick="connectMetaMask()">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
+                    <path
+                      d="M17.9 2.3L11.1 7.4l1.3-3L17.9 2.3zM2.1 2.3l6.7 5.2L7.6 4.4 2.1 2.3zM15.5 13.5l-1.8 2.7 3.8 1 1.1-3.6-3.1-.1zM1.4 13.6l1.1 3.6 3.8-1-1.8-2.7-3.1.1zM8.5 9.1L7.3 11l4.4.2.1-4.4-3.3 2.3zM11.5 9.1L8.2 6.7l.1 4.5 4.4-.2-1.2-1.9z" />
+                  </svg>
+                  <span id="metamask-btn-text">Connect MetaMask</span>
+                </button>
+                <button class="btn btn-secondary" onclick="validateBlockchain()">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  Validate Chain
+                </button>
+              </div>
+            </div>
+
+            <!-- MetaMask Wallet Panel -->
+            <div id="metamask-panel" class="metamask-panel glass-card hidden">
+              <div class="metamask-header">
+                <div class="metamask-logo">
+                  <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+                    <rect width="40" height="40" rx="10" fill="#F6851B" />
+                    <path d="M30.5 8L20 15.5l2-4.5L30.5 8z" fill="#E2761B" stroke="#E2761B" stroke-width=".3" />
+                    <path d="M9.5 8l10.4 7.6L18 11 9.5 8z" fill="#E4761B" stroke="#E4761B" stroke-width=".3" />
+                    <path d="M27 25l-2.8 4.2L28 30.4l1.1-5.5L27 25z" fill="#E4761B" stroke="#E4761B"
+                      stroke-width=".3" />
+                    <path d="M10.9 24.9L12 30.4l3.8-1.2L13 25l-2.1-.1z" fill="#E4761B" stroke="#E4761B"
+                      stroke-width=".3" />
+                    <path d="M15.6 19.3l-1.2 1.9 4.3.2-.2-4.6-2.9 2.5z" fill="#E4761B" stroke="#E4761B"
+                      stroke-width=".3" />
+                    <path d="M24.4 19.3l-3-2.6-.1 4.7 4.3-.2-1.2-1.9z" fill="#E4761B" stroke="#E4761B"
+                      stroke-width=".3" />
+                    <path d="M15.8 29.2l2.6-1.2-2.2-1.7-.4 2.9z" fill="#E4761B" stroke="#E4761B" stroke-width=".3" />
+                    <path d="M21.6 28l2.6 1.2-.4-2.9-2.2 1.7z" fill="#E4761B" stroke="#E4761B" stroke-width=".3" />
+                  </svg>
+                  <div>
+                    <h4>MetaMask Wallet</h4>
+                    <span class="metamask-network" id="metamask-network">Ganache Local Network</span>
+                  </div>
+                </div>
+                <span class="metamask-status-badge" id="metamask-status-badge">Connected</span>
+              </div>
+              <div class="metamask-details">
+                <div class="metamask-detail-row">
+                  <span class="metamask-label">Account</span>
+                  <span class="metamask-value mono" id="metamask-account">0x0000...0000</span>
+                </div>
+                <div class="metamask-detail-row">
+                  <span class="metamask-label">Balance</span>
+                  <span class="metamask-value" id="metamask-balance">0 ETH</span>
+                </div>
+                <div class="metamask-detail-row">
+                  <span class="metamask-label">Chain ID</span>
+                  <span class="metamask-value" id="metamask-chainid">1337</span>
+                </div>
+                <div class="metamask-detail-row">
+                  <span class="metamask-label">Network</span>
+                  <span class="metamask-value" id="metamask-network-name">Ganache</span>
+                </div>
+              </div>
+              <div class="metamask-actions">
+                <button class="btn btn-sm btn-outline" onclick="metamaskAddNetwork()">Add Ganache Network</button>
+                <button class="btn btn-sm btn-outline" onclick="metamaskGetBalance()">Refresh Balance</button>
+                <button class="btn btn-sm btn-danger-outline" onclick="disconnectMetaMask()">Disconnect</button>
+              </div>
+            </div>
+
+            <!-- Blockchain Tools Info -->
+            <div class="blockchain-tools-bar glass-card">
+              <div class="tool-badge"><span class="tool-dot ganache-dot"></span>Ganache</div>
+              <div class="tool-badge"><span class="tool-dot solidity-dot"></span>Solidity</div>
+              <div class="tool-badge"><span class="tool-dot ethers-dot"></span>ethers.js</div>
+              <div class="tool-badge"><span class="tool-dot solc-dot"></span>solc</div>
+              <div class="tool-badge"><span class="tool-dot metamask-dot"></span>MetaMask</div>
+            </div>
+
+            <div class="blockchain-stats" id="blockchain-stats-grid">
+            </div>
+
+            <div class="blockchain-content">
+              <div class="glass-card">
+                <h4 class="card-title">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
+                  </svg>
+                  Ethereum Blocks
+                </h4>
+                <div id="blockchain-blocks" class="blocks-list">
+                  <p class="empty-state">Loading blockchain data...</p>
+                </div>
+              </div>
+
+              <div class="glass-card">
+                <h4 class="card-title">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd"
+                      d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  Solidity Smart Contract
+                </h4>
+                <div id="contract-state" class="contract-info">
+                  <p class="empty-state">Loading contract state...</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Security Center Section -->
+          <section id="section-security" class="section hidden">
+            <div class="section-header">
+              <div>
+                <h3>Security Center</h3>
+                <p class="section-subtitle">Simulate real-world attacks and witness how AES-256-GCM zero-trust architecture protects your records.</p>
+              </div>
+              <button class="btn btn-danger" onclick="runBreachSimulation()" style="display: flex; align-items: center; gap: 0.5rem; background: var(--danger);">
+                <svg viewBox="0 0 20 20" fill="currentColor" style="width: 18px; height: 18px;">
+                  <path fill-rule="evenodd" d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" clip-rule="evenodd" />
+                </svg>
+                Simulate Data Breach
+              </button>
+            </div>
+
+            <div class="security-simulation-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+              <div class="glass-card panel-attacker" style="border: 1px solid rgba(239, 68, 68, 0.3); background: rgba(15, 10, 26, 0.7); min-height: 350px; display: flex; flex-direction: column;">
+                <div class="panel-header" style="color: var(--danger); font-weight: 700; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(239, 68, 68, 0.15); padding-bottom: 0.5rem;">
+                  <svg viewBox="0 0 20 20" fill="currentColor" style="width: 20px; height: 20px;">
+                    <path fill-rule="evenodd" d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" clip-rule="evenodd"/>
+                  </svg>
+                  ATTACKER VIEW (Database Leak / MITM)
+                </div>
+                <div id="attacker-console" class="security-console mono" style="background: #05050f; border-radius: var(--radius-sm); padding: 1rem; flex: 1; font-size: 0.82rem; color: #ff5555; overflow-y: auto; white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; line-height: 1.4;">
+[System Idle] Click "Simulate Data Breach" to start the attack simulation...
+                </div>
+              </div>
+
+              <div class="glass-card panel-authorized" style="border: 1px solid rgba(16, 185, 129, 0.3); background: rgba(10, 20, 20, 0.7); min-height: 350px; display: flex; flex-direction: column;">
+                <div class="panel-header" style="color: var(--success); font-weight: 700; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(16, 185, 129, 0.15); padding-bottom: 0.5rem;">
+                  <svg viewBox="0 0 20 20" fill="currentColor" style="width: 20px; height: 20px;">
+                    <path fill-rule="evenodd" d="M10 2a4 4 0 00-4 4v3H5a2 2 0 00-2 2v5a2 2 0 002 2h10a2 2 0 002-2v-5a2 2 0 00-2-2h-1V6a4 4 0 00-4-4zm3 7V6a3 3 0 10-6 0v3h6z" clip-rule="evenodd"/>
+                  </svg>
+                  AUTHORIZED VIEW (Owner Decryption)
+                </div>
+                <div id="authorized-console" class="security-console mono" style="background: #050f0a; border-radius: var(--radius-sm); padding: 1rem; flex: 1; font-size: 0.82rem; color: #55ff55; overflow-y: auto; white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; line-height: 1.4;">
+[System Ready] Security shield active. Decryption keys only exist in owner's browser session.
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card status-timeline-card" style="margin-top: 1.5rem; padding: 1.5rem;">
+              <h4 class="card-title" style="margin-bottom: 1.25rem;">Simulation Execution State</h4>
+              <div class="simulation-steps" id="simulation-steps" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <div class="sim-step" style="color: var(--text-muted); font-size: 0.9rem;">No active simulation run. Click button to begin.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Applications Section -->
+          <section id="section-apps" class="section hidden">
+            <div class="section-header">
+              <div>
+                <h3>Application Registry</h3>
+                <p class="section-subtitle">Register applications that can request access to your vault</p>
+              </div>
+              <button class="btn btn-primary" onclick="showAddAppModal()">
+                <svg viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                    clip-rule="evenodd" />
+                </svg>
+                Register App
+              </button>
+            </div>
+
+            <div id="apps-list" class="apps-grid">
+              <p class="empty-state">No applications registered yet</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal(event)">
+      <div class="modal-container glass-card" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <h3 id="modal-title">Modal</h3>
+          <button class="modal-close" onclick="closeModal()">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+
+</html>
